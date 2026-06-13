@@ -1,0 +1,9 @@
+images {
+  image: "/main/pic/1.png"
+}
+images {
+  image: "/main/pic/2.png"
+}
+images {
+  image: "/main/pic/3.png"
+}

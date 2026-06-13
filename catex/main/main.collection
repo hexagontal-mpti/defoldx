@@ -1,0 +1,17 @@
+name: "main"
+scale_along_z: 0
+instances {
+  id: "viewer"
+  prototype: "/main/gui/viewer.go"
+  position {
+    x: 480
+    y: 320
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+}

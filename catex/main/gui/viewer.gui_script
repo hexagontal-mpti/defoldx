@@ -1,0 +1,38 @@
+local function show_image(self)
+  local node = gui.get_node("image")
+  local label = gui.get_node("label")
+  gui.play_flipbook(node, self.images[self.current])
+  gui.set_text(label, self.filenames[self.current])
+end
+
+function init(self)
+  local content = sys.load_resource("/main/pic/pics.atlas")
+  self.images = {}
+  self.filenames = {}
+  for img in content:gmatch('image: "([^"]+)"') do
+    local filename = img:match("([^/]+)$")
+    table.insert(self.images, filename:match("(.+)%."))
+    table.insert(self.filenames, filename)
+  end
+  self.current = 1
+  msg.post(".", "acquire_input_focus")
+  show_image(self)
+end
+
+function on_input(self, action_id, action)
+  if action.pressed then
+    if action_id == hash("left") or action_id == hash("a") then
+      self.current = self.current - 1
+      if self.current < 1 then
+        self.current = #self.images
+      end
+      show_image(self)
+    elseif action_id == hash("right") or action_id == hash("d") then
+      self.current = self.current + 1
+      if self.current > #self.images then
+        self.current = 1
+      end
+      show_image(self)
+    end
+  end
+end
